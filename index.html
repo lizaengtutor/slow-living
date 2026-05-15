@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lifestyle & Work Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#F5F0EB;min-height:100vh;color:#2C2826}
+#app{max-width:480px;margin:0 auto;padding:20px 16px;min-height:100vh}
+h1{font-family:'DM Serif Display',Georgia,serif;font-size:28px;font-weight:400;letter-spacing:-0.5px;margin-bottom:6px}
+.sub{color:#8A8078;font-size:15px;margin-bottom:28px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-btn{background:#fff;border:2px solid #EDE7DF;border-radius:16px;padding:22px 16px;cursor:pointer;text-align:left;transition:all .2s;position:relative;overflow:hidden}
+.mode-btn:hover{border-color:#C4B8AA;transform:translateY(-2px)}
+.mode-emoji{font-size:30px;margin-bottom:10px}
+.mode-title{font-weight:700;font-size:17px;margin-bottom:4px}
+.mode-desc{font-size:13px;color:#8A8078}
+.best-badge{position:absolute;top:12px;right:12px;background:#EDF7ED;color:#4CAF50;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.back-btn{background:none;border:none;cursor:pointer;font-size:22px;color:#8A8078;padding:4px 8px}
+.topbar-label{font-weight:700;font-size:18px}
+.progress-track{background:#EDE7DF;border-radius:6px;height:6px;overflow:hidden;margin-bottom:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#E85D3A,#D4940A,#4CAF50);border-radius:6px;transition:width .4s ease}
+.counter{text-align:center;margin-top:20px;font-size:14px;color:#B0A898}
+.flip-card{width:100%;max-width:400px;min-height:280px;border-radius:20px;padding:32px 24px;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0 auto}
+.card-phrase{font-family:'DM Serif Display',Georgia,serif;font-size:26px;margin-bottom:8px}
+.card-emoji{font-size:40px;margin-bottom:14px}
+.card-tap{font-size:13px;color:#B0A898}
+.card-meaning{font-size:17px;font-weight:700;margin-bottom:8px}
+.card-def{font-size:14px;color:#5A5550;margin-bottom:10px;line-height:1.6}
+.card-ex{font-size:15px;font-style:italic;color:#5A5550;margin-bottom:6px;line-height:1.5}
+.card-ex-ru{font-size:13px;color:#8A8078}
+.btn-row{display:flex;gap:12px;justify-content:center}
+.btn{padding:12px 24px;border-radius:14px;font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn:active{transform:scale(0.97)}
+.btn-dark{background:#2C2826;color:#fff}
+.btn-outline{background:#fff;color:#2C2826;border:2px solid #EDE7DF}
+.btn-green{background:#E6F5EF;color:#1A9E75}
+.btn-red{background:#F5E6E6;color:#C0392B}
+.btn-full{width:100%;padding:14px;font-size:16px}
+.quiz-card{background:#fff;border-radius:20px;border:2px solid #EDE7DF;padding:28px 24px;margin-top:20px;text-align:center}
+.quiz-hint{font-size:13px;color:#8A8078;margin-bottom:12px}
+.quiz-q{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:24px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{padding:14px 18px;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;border:2px solid #EDE7DF;background:#FAFAF8;text-align:left;transition:all .2s;font-family:'Nunito',sans-serif}
+.quiz-opt.correct{background:#EDF7ED;border-color:#4CAF50;color:#2E7D32}
+.quiz-opt.wrong{background:#FDECEC;border-color:#C0392B;color:#C0392B}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-btn{padding:14px 12px;border-radius:14px;font-size:14px;cursor:pointer;border:2px solid #EDE7DF;background:#fff;text-align:left;transition:all .2s;font-family:'Nunito',sans-serif;line-height:1.4}
+.match-btn.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff)}
+.match-btn.done{background:#F5F2EE;color:#C4B8AA;text-decoration:line-through;cursor:default}
+.match-btn.wrong-flash{border-color:#C0392B;background:#FDECEC}
+.match-btn.right-col{font-size:13px}
+.input-field{width:100%;padding:12px 16px;border-radius:12px;font-size:16px;border:2px solid #EDE7DF;background:#FAFAF8;font-family:'Nunito',sans-serif;outline:none;box-sizing:border-box}
+.input-field:focus{border-color:#C4B8AA}
+.input-field.correct{border-color:#4CAF50;background:#EDF7ED}
+.input-field.wrong{border-color:#C0392B;background:#FDECEC}
+.result-wrap{text-align:center;padding-top:40px}
+.result-emoji{font-size:56px;margin-bottom:16px}
+.result-title{font-family:'DM Serif Display',Georgia,serif;font-size:26px;font-weight:400;margin-bottom:12px}
+.result-score{font-size:48px;font-weight:700;margin-bottom:4px}
+.result-sub{font-size:15px;color:#8A8078;margin-bottom:32px}
+.gap-sentence{font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.5;margin-bottom:6px}
+.answer-reveal{font-size:14px;color:#C0392B;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const WORDS=[
+{phrase:"rush",emoji:"😀",meaning:"спешка",def:"a sudden need to move quickly or do something fast",exEn:"I'm always in a rush in the morning — I never have time for breakfast.",exRu:"Я всегда утром спешу — никогда не успеваю позавтракать.",color:"#E85D3A",light:"#FEF0EC"},
+{phrase:"overwork",emoji:"😅",meaning:"переутомление",def:"to work too much or too hard, often causing stress",exEn:"She tends to overwork herself before deadlines.",exRu:"Она склонна перерабатывать перед дедлайнами.",color:"#C0392B",light:"#FDECEC"},
+{phrase:"nap",emoji:"😴",meaning:"дремота / короткий сон",def:"a short sleep, usually during the day",exEn:"I like to take a quick nap after lunch — it helps me recharge.",exRu:"Мне нравится вздремнуть после обеда — это помогает восстановить силы.",color:"#3A8FD6",light:"#EBF4FC"},
+{phrase:"slow living",emoji:"🌿",meaning:"медленный ритм жизни",def:"a lifestyle focused on relaxing, enjoying the moment, and reducing stress",exEn:"After years of hustle, she embraced slow living in the countryside.",exRu:"После многих лет суеты она перешла к медленному ритму жизни за городом.",color:"#4CAF50",light:"#EDF7ED"},
+{phrase:"flexible hours",emoji:"🕒",meaning:"гибкий график",def:"a work schedule that allows you to choose your start and finish times",exEn:"I love my job because I have flexible hours — I start at 10 and finish at 6.",exRu:"Мне нравится моя работа, потому что у меня гибкий график.",color:"#7B5CB7",light:"#F2EEFB"},
+{phrase:"busy schedule",emoji:"📅",meaning:"загруженный график",def:"having many tasks, appointments, or responsibilities in a short time",exEn:"Sorry, I can't meet this week — I have a really busy schedule.",exRu:"Извини, на этой неделе не получится — у меня очень загруженный график.",color:"#D4940A",light:"#FDF6E3"},
+{phrase:"hedonism",emoji:"🥳",meaning:"гедонизм / удовольствие",def:"a lifestyle focused on pleasure and enjoyment",exEn:"His approach to life is pure hedonism — good food, travel, and fun.",exRu:"Его подход к жизни — чистый гедонизм: вкусная еда, путешествия и веселье.",color:"#D4537E",light:"#FBEAF0"},
+{phrase:"siesta",emoji:"🌞",meaning:"сиеста",def:"a short rest or nap taken in the afternoon, especially after lunch",exEn:"In Spain, many shops close for siesta between 2 and 5 p.m.",exRu:"В Испании многие магазины закрываются на сиесту с 14 до 17.",color:"#E85D3A",light:"#FEF0EC"},
+{phrase:"burnout",emoji:"🔥",meaning:"выгорание",def:"physical or emotional exhaustion caused by too much work or stress",exEn:"He quit his job because of burnout — he just couldn't take it anymore.",exRu:"Он уволился из-за выгорания — просто больше не мог.",color:"#C0392B",light:"#FDECEC"},
+{phrase:"9 to 5 job",emoji:"🏢",meaning:"работа с 9 до 5",def:"a standard full-time job with regular office hours from 9 a.m. to 5 p.m.",exEn:"She left her 9 to 5 job to become a freelancer.",exRu:"Она ушла с работы с 9 до 5, чтобы стать фрилансером.",color:"#3A8FD6",light:"#EBF4FC"},
+{phrase:"hustle",emoji:"💨",meaning:"спешка / суета",def:"to move or work energetically, often very quickly, trying to get a lot done",exEn:"The hustle of city life can be exciting but also exhausting.",exRu:"Суета городской жизни может быть захватывающей, но и утомительной.",color:"#1A9E75",light:"#E6F5EF"},
+{phrase:"adapt",emoji:"🔄",meaning:"адаптироваться",def:"to get used to something new so it feels normal",exEn:"It took me a few months to adapt to living in a new country.",exRu:"Мне потребовалось несколько месяцев, чтобы привыкнуть к жизни в новой стране.",color:"#7B5CB7",light:"#F2EEFB"},
+{phrase:"goal",emoji:"🎯",meaning:"цель",def:"something you are trying to achieve",exEn:"My main goal this year is to speak English fluently.",exRu:"Моя главная цель в этом году — свободно говорить по-английски.",color:"#D4940A",light:"#FDF6E3"},
+{phrase:"short-lived",emoji:"⚡",meaning:"недолговечный",def:"lasting only a short time",exEn:"His enthusiasm for the gym was short-lived — he quit after two weeks.",exRu:"Его энтузиазм к спортзалу был недолгим — он бросил через две недели.",color:"#E85D3A",light:"#FEF0EC"}
+];
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const app=$('app');
+let scores={};
+
+function renderMenu(){
+const modes=[
+{id:'flashcards',icon:'🃏',title:'Flashcards',desc:'Переворачивай карточки'},
+{id:'match',icon:'🔗',title:'Match',desc:'Соедини пары'},
+{id:'fillblank',icon:'✏️',title:'Fill the gap',desc:'Вставь пропущенное'},
+{id:'quiz',icon:'🧠',title:'Quiz',desc:'Выбери правильный ответ'}
+];
+app.innerHTML=`
+<div style="text-align:center;margin-bottom:28px">
+<h1>Lifestyle & work vocabulary</h1>
+<p class="sub">14 words — 4 ways to practise</p>
+</div>
+<div class="modes">${modes.map(m=>`
+<div class="mode-btn" data-mode="${m.id}">
+${scores[m.id]!==undefined?`<div class="best-badge">best: ${scores[m.id]}%</div>`:''}
+<div class="mode-emoji">${m.icon}</div>
+<div class="mode-title">${m.title}</div>
+<div class="mode-desc">${m.desc}</div>
+</div>`).join('')}</div>`;
+app.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+const mode=b.dataset.mode;
+if(mode==='flashcards')renderFlashcards();
+else if(mode==='match')renderMatch();
+else if(mode==='fillblank')renderFillBlank();
+else if(mode==='quiz')renderQuiz();
+}));
+}
+
+function topBarHTML(label,progress){
+return`<div class="topbar"><button class="back-btn" id="goBack">←</button><span class="topbar-label">${label}</span></div>
+<div class="progress-track"><div class="progress-fill" style="width:${Math.round(progress*100)}%"></div></div>`;
+}
+function counterHTML(c,t){return`<div class="counter">${c} / ${t}</div>`;}
+function attachBack(){$('goBack').addEventListener('click',renderMenu);}
+
+function resultHTML(title,correct,total,label){
+const pct=Math.round(correct/total*100);
+const emoji=pct>=80?'🎉':pct>=50?'👍':'💪';
+const col=pct>=80?'#1A9E75':pct>=50?'#D4940A':'#E85D3A';
+return`<div class="result-wrap">
+<div class="result-emoji">${emoji}</div>
+<div class="result-title">${title}</div>
+<div class="result-score" style="color:${col}">${label?correct+'/'+total:pct+'%'}</div>
+<div class="result-sub">${label||correct+' out of '+total+' correct'}</div>
+<div class="btn-row">
+<button class="btn btn-dark" id="retry">Try again</button>
+<button class="btn btn-outline" id="toMenu">Menu</button>
+</div></div>`;
+}
+
+// ─── FLASHCARDS ───
+function renderFlashcards(){
+let deck=shuffle(WORDS),idx=0,flipped=false,known=0;
+function draw(){
+if(idx>=deck.length){
+scores.flashcards=Math.max(scores.flashcards||0,Math.round(known/deck.length*100));
+app.innerHTML=resultHTML('Flashcards done!',known,deck.length);
+$('retry').addEventListener('click',renderFlashcards);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+app.innerHTML=topBarHTML('Flashcards',idx/deck.length)+`
+<div style="display:flex;justify-content:center;margin:24px 0">
+<div class="flip-card" id="flipCard" style="background:${flipped?c.light:'#fff'};border:2px solid ${flipped?c.color:'#EDE7DF'}">
+${!flipped?`<div class="card-emoji">${c.emoji}</div><div class="card-phrase" style="color:${c.color}">${c.phrase}</div><div class="card-tap">tap to flip</div>`
+:`<div class="card-meaning">${c.meaning}</div><div class="card-def">${c.def}</div><div class="card-ex">${c.exEn}</div><div class="card-ex-ru">${c.exRu}</div>`}
+</div></div>
+${flipped?`<div class="btn-row"><button class="btn btn-red" id="again">Ещё учу 🔄</button><button class="btn btn-green" id="got">Знаю ✓</button></div>`:''}
+${counterHTML(idx+1,deck.length)}`;
+attachBack();
+$('flipCard').addEventListener('click',()=>{flipped=!flipped;draw();});
+if(flipped){
+$('again').addEventListener('click',()=>{flipped=false;idx++;draw();});
+$('got').addEventListener('click',()=>{flipped=false;known++;idx++;draw();});
+}
+}
+draw();
+}
+
+// ─── MATCH ───
+function renderMatch(){
+const s=shuffle(WORDS).slice(0,6);
+let left=shuffle(s.map((it,i)=>({id:i,text:it.phrase,color:it.color})));
+let right=shuffle(s.map((it,i)=>({id:i,text:it.meaning})));
+let selLeft=null,matched=[],attempts=0,wrongId=null;
+function draw(){
+if(matched.length===s.length){
+const sc=Math.round(s.length/attempts*100);
+scores.match=Math.max(scores.match||0,Math.min(sc,100));
+app.innerHTML=resultHTML('All matched!',s.length,attempts,'matches in');
+$('retry').addEventListener('click',renderMatch);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+app.innerHTML=topBarHTML('Match',matched.length/s.length)+`
+<div class="match-grid">
+<div class="match-col">${left.map(it=>{
+const done=matched.includes(it.id);
+const sel=selLeft===it.id;
+return`<button class="match-btn${done?' done':''}${sel?' sel':''}" data-lid="${it.id}" style="--ac:${it.color};font-weight:700">${it.text}</button>`;
+}).join('')}</div>
+<div class="match-col">${right.map(it=>{
+const done=matched.includes(it.id);
+const wr=wrongId===it.id;
+return`<button class="match-btn right-col${done?' done':''}${wr?' wrong-flash':''}" data-rid="${it.id}">${it.text}</button>`;
+}).join('')}</div>
+</div>`;
+attachBack();
+app.querySelectorAll('[data-lid]').forEach(b=>b.addEventListener('click',()=>{
+if(matched.includes(+b.dataset.lid))return;
+selLeft=+b.dataset.lid;draw();
+}));
+app.querySelectorAll('[data-rid]').forEach(b=>b.addEventListener('click',()=>{
+if(selLeft===null||matched.includes(+b.dataset.rid))return;
+attempts++;
+if(selLeft===+b.dataset.rid){matched.push(selLeft);selLeft=null;draw();}
+else{wrongId=+b.dataset.rid;draw();setTimeout(()=>{wrongId=null;selLeft=null;draw();},600);}
+}));
+}
+draw();
+}
+
+// ─── FILL THE BLANK ───
+function renderFillBlank(){
+let deck=shuffle(WORDS),idx=0,correct=0,status=null;
+function gapSentence(item){
+const phrase=item.phrase.toLowerCase();
+const words=phrase.split(' ');
+let result=item.exEn;
+for(const w of words){
+const re=new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*\\b','gi');
+result=result.replace(re,'___');
+}
+if(result===item.exEn){
+const longest=words.reduce((a,b)=>a.length>=b.length?a:b,'');
+result=result.replace(new RegExp('\\b'+longest+'\\b','gi'),'___');
+}
+return result;
+}
+function draw(){
+if(idx>=deck.length){
+scores.fillblank=Math.max(scores.fillblank||0,Math.round(correct/deck.length*100));
+app.innerHTML=resultHTML('Fill the gap — done!',correct,deck.length);
+$('retry').addEventListener('click',renderFillBlank);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+const answer=c.phrase.toLowerCase();
+app.innerHTML=topBarHTML('Fill the gap',idx/deck.length)+`
+<div class="quiz-card">
+<div class="quiz-hint">Какое слово здесь пропущено?</div>
+<div class="gap-sentence">${gapSentence(c)}</div>
+<div class="quiz-hint" style="margin-bottom:20px">Hint: ${c.meaning}</div>
+<input class="input-field${status==='correct'?' correct':''}${status==='wrong'?' wrong':''}" id="ans" placeholder="Type the word..." ${status?'disabled':''} autocomplete="off" autocapitalize="none">
+${status==='wrong'?`<div class="answer-reveal">Answer: <strong>${c.phrase}</strong></div>`:''}
+<div style="margin-top:16px">
+${!status?`<button class="btn btn-dark btn-full" id="checkBtn">Check</button>`
+:`<button class="btn btn-full" id="nextBtn" style="background:${status==='correct'?'#1A9E75':'#E85D3A'};color:#fff">Next →</button>`}
+</div>
+</div>${counterHTML(idx+1,deck.length)}`;
+attachBack();
+const inp=$('ans');
+if(!status){
+inp.focus();
+const checkFn=()=>{
+const v=inp.value.trim().toLowerCase().replace(/['']/g,"'");
+const t=answer.replace(/['']/g,"'");
+const tw=t.split(' '),iw=v.split(' ');
+const overlap=iw.filter(w=>tw.includes(w)).length;
+if(v===t||overlap>=Math.ceil(tw.length*.7)){status='correct';correct++;}
+else{status='wrong';}
+draw();
+};
+$('checkBtn').addEventListener('click',()=>{if(inp.value.trim())checkFn();});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim())checkFn();});
+}else{
+$('nextBtn').addEventListener('click',()=>{idx++;status=null;draw();});
+}
+}
+draw();
+}
+
+// ─── QUIZ ───
+function renderQuiz(){
+let deck=shuffle(WORDS),idx=0,correct=0,selected=null,options=[];
+function genOptions(){
+const others=shuffle(WORDS.filter(it=>it.phrase!==deck[idx].phrase)).slice(0,3);
+options=shuffle([deck[idx],...others]);
+}
+function draw(){
+if(idx>=deck.length){
+scores.quiz=Math.max(scores.quiz||0,Math.round(correct/deck.length*100));
+app.innerHTML=resultHTML('Quiz complete!',correct,deck.length);
+$('retry').addEventListener('click',renderQuiz);
+$('toMenu').addEventListener('click',renderMenu);
+return;
+}
+const c=deck[idx];
+if(!selected)genOptions();
+app.innerHTML=topBarHTML('Quiz',idx/deck.length)+`
+<div class="quiz-card">
+<div style="font-size:32px;margin-bottom:12px">${c.emoji}</div>
+<div class="quiz-hint">What does this mean:</div>
+<div class="quiz-q">${c.def}</div>
+<div class="quiz-opts">${options.map(o=>{
+let cls='quiz-opt';
+if(selected){
+if(o.phrase===c.phrase)cls+=' correct';
+else if(o.phrase===selected)cls+=' wrong';
+}
+return`<button class="${cls}" data-ph="${o.phrase}">${o.phrase}</button>`;
+}).join('')}</div>
+${selected?`<div style="margin-top:16px"><div style="font-size:14px;font-style:italic;color:#5A5550;margin-bottom:4px">${c.exEn}</div>
+<div style="font-size:13px;color:#8A8078;margin-bottom:12px">${c.exRu}</div>
+<button class="btn btn-dark btn-full" id="nextBtn">Next →</button></div>`:''}
+</div>${counterHTML(idx+1,deck.length)}`;
+attachBack();
+if(!selected){
+app.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
+selected=b.dataset.ph;
+if(selected===c.phrase)correct++;
+draw();
+}));
+}else{
+$('nextBtn').addEventListener('click',()=>{idx++;selected=null;draw();});
+}
+}
+draw();
+}
+
+renderMenu();
+</script>
+</body>
+</html>
